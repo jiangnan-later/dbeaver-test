@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.2"?>
+<plugin>
+    <extension point="org.jkiss.dbeaver.dataSourceProvider">
+        <datasource
+                class="org.jkiss.dbeaver.ext.xugu.XuguDataSourceProvider"
+                description="Xugu connector"
+                id="xugu"
+                parent="generic"
+                label="Xugu"
+                icon="icons/xugu_icon.png"
+                dialect="xugu">
+            <tree path="xugu"
+                  label="Xugu data source"
+                  icon="icons/xugu_icon.png">
+                <folder type="org.jkiss.dbeaver.ext.xugu.model.XuguSchema"
+                        label="%tree.schemas.node.name"
+                        icon="#folder_schema"
+                        description="Database schemas">
+                    <items path="schema"
+                           label="#schema"
+                           property="schemas"
+                           icon="#schema">
+                        <folder type="org.jkiss.dbeaver.ext.xugu.model.XuguTable" label="%tree.tables.node.name"
+                                icon="#folder_table" description="%tree.tables.node.tip">
+                            <items label="%tree.table.node.name" path="table" property="physicalTables" icon="#table">
+                                <folder type="org.jkiss.dbeaver.ext.xugu.model.XuguTableColumn"
+                                        label="%tree.columns.node.name" icon="#columns"
+                                        description="%tree.columns.node.tip">
+                                    <items label="%tree.column.node.name" path="attribute" property="attributes"
+                                           icon="#column">
+                                    </items>
+                                </folder>
+                                <folder type="org.jkiss.dbeaver.ext.generic.model.GenericTableConstraint"
+                                        label="%tree.constraints.node.name" icon="#constraints"
+                                        description="%tree.constraints.node.tip"
+                                        visibleIf="!object.view &amp;&amp; object.dataSource.info.supportsReferentialIntegrity()">
+                                    <items label="%tree.constraint.node.name" path="uniqueKey" property="constraints"
+                                           icon="#unique-key">
+                                        <items label="%tree.constraint.columns.node.name"
+                                               itemLabel="%tree.column.node.name"
+                                               path="column" property="attributeReferences" navigable="false"
+                                               inline="true">
+                                        </items>
+                                    </items>
+                                </folder>
+                                <folder type="org.jkiss.dbeaver.ext.generic.model.GenericTableForeignKey"
+                                        label="%tree.foreign_keys.node.name" icon="#foreign-keys"
+                                        description="%tree.foreign_keys.node.tip"
+                                        visibleIf="!object.view &amp;&amp; object.dataSource.info.supportsReferentialIntegrity()">
+                                    <items label="%tree.foreign_key.node.name" path="association"
+                                           property="associations"
+                                           icon="#foreign-key">
+                                        <items label="%tree.foreign_key_columns.node.name"
+                                               itemLabel="%tree.column.node.name" path="column"
+                                               property="attributeReferences" navigable="false" inline="true">
+                                        </items>
+                                    </items>
+                                </folder>
+                                <folder type="org.jkiss.dbeaver.ext.generic.model.GenericTableIndex"
+                                        label="%tree.indexes.node.name" icon="#indexes"
+                                        description="%tree.indexes.node.tip"
+                                        visibleIf="object.dataSource.info.supportsIndexes()">
+                                    <items label="%tree.index.node.name" path="index" property="indexes" icon="#index">
+                                        <items label="%tree.index_columns.node.name" path="column"
+                                               property="attributeReferences" icon="#column" navigable="false"
+                                               inline="true">
+                                        </items>
+                                    </items>
+                                </folder>
+                                <folder type="org.jkiss.dbeaver.ext.generic.model.GenericTableTrigger"
+                                        label="%tree.triggers.node.name" icon="#triggers"
+                                        description="%tree.triggers.node.tip"
+                                        visibleIf="object.dataSource.metaModel.supportsTriggers(object.dataSource)">
+                                    <items label="%tree.trigger.node.name" path="trigger" property="triggers"
+                                           icon="#trigger"/>
+                                </folder>
+                            </items>
+                        </folder>
+                        <folder type="org.jkiss.dbeaver.ext.generic.model.GenericView" label="%tree.tviews.node.name"
+                                icon="#folder_view" description="%tree.tviews.node.tip"
+                                visibleIf="object.dataSource.metaModel.supportsViews(object.dataSource)">
+                            <items label="%tree.tview.node.name" path="view" property="views" icon="#view">
+                                <folder type="org.jkiss.dbeaver.ext.xugu.model.XuguTableColumn"
+                                        label="%tree.columns.node.name" icon="#columns" description="View columns">
+                                    <items label="%tree.column.node.name" path="attribute" property="attributes"
+                                           icon="#column">
+                                    </items>
+                                </folder>
+                            </items>
+                        </folder>
+                        <folder type="org.jkiss.dbeaver.model.struct.rdb.DBSTableIndex" label="%tree.indexes.node.name"
+                                icon="#indexes" description="%tree.indexes.node.tip"
+                                visibleIf="object.dataSource.info.supportsIndexes()">
+                            <items icon="#index" label="%tree.index.node.name" path="index" property="indexes"
+                                   virtual="true">
+                                <items icon="#column" label="%tree.index_columns.node.name"
+                                       itemLabel="%tree.column.node.name" path="column" property="attributeReferences"
+                                       inline="true" navigable="false" virtual="true">
+                                </items>
+                            </items>
+                        </folder>
+                        <folder type="org.jkiss.dbeaver.ext.generic.model.GenericProcedure"
+                                label="%tree.procedures.node.name" icon="#procedures" description="Procedures"
+                                visibleIf="object.dataSource.info.supportsStoredCode()">
+                            <items label="%tree.procedures.node.name" itemLabel="%tree.procedure.node.name"
+                                   path="procedure"
+                                   property="proceduresOnly" icon="#procedure">
+                                <folder label="%tree.procedure_columns.node.name" icon="#columns"
+                                        description="Procedure parameters">
+                                    <items label="%tree.procedure_columns.node.name" itemLabel="%tree.column.node.name"
+                                           path="column" property="parameters" navigable="false"/>
+                                </folder>
+                            </items>
+                            <items label="%tree.package.node.name" path="package" property="packages" icon="#package">
+                                <items label="%tree.procedures.node.name" itemLabel="%tree.procedure.node.name"
+                                       path="procedure" property="procedures" icon="#procedure">
+                                    <items label="%tree.procedure_columns.node.name" itemLabel="%tree.column.node.name"
+                                           path="column" property="parameters" navigable="false" inline="true"/>
+                                </items>
+                            </items>
+                        </folder>
+                        <folder label="%tree.functions.node.name" icon="#functions" description="Functions"
+                                visibleIf="object.dataSource.info.supportsStoredCode() &amp;&amp; object.dataSource.splitProceduresAndFunctions()">
+                            <items label="%tree.functions.node.name" itemLabel="%tree.function.node.name"
+                                   path="function"
+                                   property="functionsOnly" icon="#function">
+                                <items label="%tree.function_columns.node.name" itemLabel="%tree.column.node.name"
+                                       path="column" property="parameters" navigable="false"/>
+                            </items>
+                        </folder>
+                        <folder type="org.jkiss.dbeaver.ext.xugu.model.XuguSequence"
+                                label="%tree.sequences.node.name"
+                                icon="#sequences" description="%tree.sequences.node.tip">
+                            <items label="%tree.sequence.node.name" path="sequence" property="sequences"
+                                   icon="#sequence"/>
+                        </folder>
+                        <folder type="org.jkiss.dbeaver.model.struct.DBSDataType" label="%tree.dataTypes.node.name"
+                                icon="#data_types" description="%tree.dataTypes.node.tip">
+                            <items label="%tree.dataType.node.name" path="dataType" property="dataTypes"
+                                   icon="#data_type"/>
+                        </folder>
+                    </items>
+                </folder>
+                <folder type="org.jkiss.dbeaver.ext.xugu.model.XuguTablespace"
+                        label="%tree.tablespaces.node.name" icon="#tablespaces" description="Tablespaces">
+                    <items label="%tree.tablespace.node.name" path="tablespace" property="tablespaces"
+                           icon="#tablespace">
+                        <folder type="org.jkiss.dbeaver.ext.xugu.model.XuguDataFile"
+                                label="%tree.files.node.name" icon="#files" description="Data Files">
+                            <items label="%tree.file.node.name" path="file" property="files" icon="#file"/>
+                        </folder>
+                    </items>
+                </folder>
+                <folder id="securityManagement" label="%tree.security.node.name" icon="#security"
+                        description="Security management">
+                    <folder type="org.jkiss.dbeaver.ext.xugu.model.XuguUser" label="%tree.users.node.name"
+                            icon="#folder_user" description="Users">
+                        <items label="%tree.user.node.name" path="users" property="users" icon="#user"/>
+                    </folder>
+                    <folder type="org.jkiss.dbeaver.ext.xugu.model.XuguRole" label="%tree.roles.node.name"
+                            icon="#folder_role" description="Roles">
+                        <items label="%tree.role.node.name" path="roles" property="roles" icon="#user_group"/>
+                    </folder>
+                </folder>
+            </tree>
+
+            <drivers managable="true">
+                <driver
+                        id="xugu"
+                        label="XuguDB"
+                        icon="icons/xugu_icon.png"
+                        iconBig="icons/xugu_icon_big.png"
+                        class="com.xugu.cloudjdbc.Driver"
+                        sampleURL="jdbc:xugu://{host}[:{port}]/{database}"
+                        useURL="false"
+                        defaultPort="5138"
+                        defaultDataBase="SYSTEMDB"
+                        defaultUser="SYSDBA"
+                        webURL="https://www.xugudb.com/"
+                        description="%driver.xugu.description"
+                        categories="sql">
+                    <property name="recv_mode" value="2"/>
+                    <property name="auto_commit" value="on"/>
+                    <property name="iso_level" value="READ COMMITTED"/>
+                    <property name="lock_timeout" value="3600000"/>
+                    <property name="char_set" value="utf8"/>
+                    <file type="jar" path="maven:/com.xugudb:xugu-jdbc:RELEASE[12.3.4]" bundle="!drivers.xugu"/>
+                    <file type="license" path="licenses/external/asl-2.0.txt"/>
+                    <file type="jar" path="drivers/xugu" bundle="drivers.xugu"/>
+                </driver>
+            </drivers>
+
+        </datasource>
+    </extension>
+    <extension point="org.jkiss.dbeaver.generic.meta">
+        <meta id="xugu" class="org.jkiss.dbeaver.ext.xugu.model.XuguMetaModel"
+              driverClass="com.xugu.cloudjdbc.Driver"/>
+    </extension>
+    <extension point="org.jkiss.dbeaver.objectManager">
+        <manager class="org.jkiss.dbeaver.ext.xugu.edit.XuguSchemaManager"
+                 objectType="org.jkiss.dbeaver.ext.xugu.model.XuguSchema"/>
+        <manager class="org.jkiss.dbeaver.ext.xugu.edit.XuguTableManager"
+                 objectType="org.jkiss.dbeaver.ext.xugu.model.XuguTable"/>
+        <manager class="org.jkiss.dbeaver.ext.xugu.edit.XuguTableColumnManager"
+                 objectType="org.jkiss.dbeaver.ext.xugu.model.XuguTableColumn"/>
+        <manager class="org.jkiss.dbeaver.ext.xugu.edit.XuguSequenceManager"
+                 objectType="org.jkiss.dbeaver.ext.xugu.model.XuguSequence"/>
+    </extension>
+    <extension point="org.jkiss.dbeaver.sqlDialect">
+        <dialect id="xugu"
+                 parent="generic"
+                 class="org.jkiss.dbeaver.ext.xugu.model.XuguSQLDialect"
+                 label="Xugu"
+                 description="Xugu JDBC dialect"
+                 icon="icons/xugu_icon.png">
+        </dialect>
+    </extension>
+</plugin>
